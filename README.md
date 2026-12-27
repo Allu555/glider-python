@@ -2,6 +2,52 @@
 
 A free voice and text assistant for Windows that runs on your PC. No account, no API key.
 
+![The five themes, and how the orb looks while it listens, works, thinks and speaks](docs/images/themes.png)
+
+## What it can do
+
+- **Open and control:** apps, websites, windows and tabs; click, scroll and type by voice
+- **Play:** YouTube and Spotify, by name or "play the second video"
+- **Everyday:** time, weather, timers, reminders, notes, lists, sums and screenshots
+- **Answer:** questions from Wikipedia, or read and summarise the page you are on
+- **Write:** essays, letters and small programs, straight into Notepad or VS Code
+- **Several things at once:** "open YouTube, find a cooking video and make it full screen"
+- **English and Malayalam**, and it can be trained on your own voice
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[You speak or type] --> B[Whisper turns speech into words<br>on your PC]
+    B --> C{A command it knows?}
+    C -- yes --> E[Does it: opens, clicks,<br>plays, types]
+    C -- no --> D[A small local model<br>works out what you meant]
+    D --> E
+    B -. not sure .-> F[Asks: is that right?]
+    F -- yes --> E
+    E --> G[Answers on screen and aloud]
+```
+
+Speech and thinking stay on your PC. Only a few things go online: Malayalam mode, translation, weather, Wikipedia and the websites you open.
+
+![Captions, the pointer, numbers on buttons and the circle](docs/images/in-action.png)
+
+## The windows
+
+| Menu | Settings |
+|---|---|
+| ![The menu](docs/images/menu.png) | ![Settings](docs/images/settings.png) |
+
+| Everything you can say | History |
+|---|---|
+| ![The list of commands](docs/images/commands.png) | ![History](docs/images/history.png) |
+
+**Fix my mistakes** plays back what Glide did not understand, so you can tell it what you said:
+
+![Fix my mistakes](docs/images/mistakes.png)
+
+The pictures use sample data.
+
 ## Start
 
 1. Ollama must be installed with the `qwen2.5:3b-instruct` model. Glide starts it if it is not running.
@@ -16,6 +62,9 @@ After **play**, only clear commands (pause, stop, open...) are followed, so dial
 Say **pause** to talk freely again.
 
 ## Talking without background noise
+
+If Glide mishears you a lot, look at Windows Settings, System, Sound, your microphone. At 100% many laptops add so much boost that the
+room gets loud and your voice is distorted. About 65% works much better.
 
 Hold **Right Ctrl** (or press and hold the orb), speak, let go. Nothing else is recorded, and your
 speakers are muted while you hold it, so a playing video is not heard. Clicking
