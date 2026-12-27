@@ -1,0 +1,13 @@
+# Made by running, not part of the program
+__pycache__/
+.pytest_cache/
+*.log
+@AutomationLog.txt
+.vscode/
+.sentry-native/
+# Recordings and screenshots stay on this computer
+spike/results/
+*.wav
+*.mp3
+# The Rust version lives elsewhere
+Start Glide (Rust).bat
